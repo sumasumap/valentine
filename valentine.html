@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="valentine">
+
+    <h1>❤️ Will You Be My Valentine? ❤️</h1>
+    <p>okasari No cheppi chudu 😜 </p>
+
+  <div class="btn-row">
+        <button class="yes" id="yesBtn">YES ❤️</button>
+        <button id="runBtn">NO 😜</button>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span id="closeBtn">&times;</span>
+            <h4>Happy valentines day to my forver cute hubby ga😘 <br>
+                Thanks andi 2.5 years nunchi nannu baristhunandhuku umma ga❤️ <br>
+                Life long ilane premaga and chinna chinna godavalu paduthu undhamu bujji ga </h4> 
+                <p class="wife-note">from your cute pellam❤️</p>
+
+                <style>
+                .wife-note {
+                font-family: "Brush Script MT", cursive;
+                font-size: 45px;
+                color: #ff4d6d;
+                margin-top: 10px;
+                }
+                </style>
+
+                
+        </div>
+    </div>
+
+
+    <script>
+        const btn = document.getElementById("runBtn");
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        btn.addEventListener("mouseover", moveButton);
+        btn.addEventListener("touchstart", moveButton);
+
+        
+        // Show popup on YES click
+        yesBtn.addEventListener("click", () => {
+            popup.classList.add("show");
+        });
+
+        // Close popup
+        closeBtn.addEventListener("click", () => {
+            popup.classList.remove("show");
+        });
+
+        // Close popup if clicking outside content
+        window.addEventListener("click", (e) => {
+            if (e.target === popup) {
+                popup.classList.remove("show");
+            }
+        });
+    </script>
+</body>
+</html>
